@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative indices, zero and positive indices are included. The absolute difference is zero exactly when the two vertices coincide.",
+      "clause": "integer-path",
+      "conclusion": "The integer domains in the witnesses and the absolute differences in the constraints implement the two-way path and its distance.",
+      "definitions": "Indexing consecutive vertices by consecutive integers makes shortest path distance the absolute difference of their indices.",
+      "dependencies": "The encoding uses integer order, subtraction and absolute value from Mathlib, with no imported theorem about this paper.",
+      "hypotheses": "The paper fixes a two-way infinite path. There is no finite-length parameter or endpoint hypothesis, and the manuscript retains this scope.",
+      "nonvacuity": "The vertex domain contains zero, so universal assertions over vertices cannot hold by an empty-domain convention.",
+      "quantifiers": "Both witness maps are defined on every integer, and all vertices occurring in the subsequent conditions range over that same domain.",
+      "scope_and_credit": "The path comes from the opening of the proof of Theorem Three dot Six on page thirteen of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean parameter ranges over natural numbers. At zero the two inequalities already contradict each other when evaluated at vertex zero.",
+      "clause": "positive-bounded-palette",
+      "conclusion": "The displayed Lean bounds implement precisely the range of the coloring in the source definition of feasibility.",
+      "definitions": "A natural-valued coloring satisfying these inequalities is exactly a map into the positive palette bounded above by the given limit.",
+      "dependencies": "Only the natural number order is needed for this part. The packing and broadcast constraints are additional conjuncts of feasibility.",
+      "hypotheses": "All colors are positive and bounded above by the palette parameter. No assumption forces a coloring to use every allowed color.",
+      "nonvacuity": "The range inequalities apply to actual vertices and therefore preclude an empty palette without adding an external positivity premise.",
+      "quantifiers": "The palette bound is fixed before choosing the witnesses, and both inequalities hold at every integer vertex for the same coloring.",
+      "scope_and_credit": "The bounded positive palette appears in the abstract and in Definition One dot One. It is shared by all seven classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every vertex has one label. Coverage applied at vertex zero for each label supplies a member even if a candidate function would otherwise omit that label.",
+      "clause": "single-partition",
+      "conclusion": "The class map realizes the simultaneous partition of the whole vertex set, and coverage forces all seven fibers to be nonempty.",
+      "definitions": "The fibers of one function to seven labels are pairwise disjoint and together cover the integer domain. Relabeling zero through six as one through seven changes no condition.",
+      "dependencies": "Finite label types and function equality suffice to represent the partition. No separately supplied graph partition axiom is assumed.",
+      "hypotheses": "The same class map serves all vertices and all classes. There is no requirement that the class of a vertex equal or depend only on its color.",
+      "nonvacuity": "The label type has exactly seven elements and the vertex type is inhabited, so requiring coverage for every label enforces seven actual classes.",
+      "quantifiers": "One class map is chosen together with one coloring before any vertices or required classes are quantified in the coverage condition.",
+      "scope_and_credit": "Page two defines a partition with respect to one broadcast, and the page three specialization fixes exactly seven classes for this subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs at distance equal to their common color fail the packing condition. Coincident vertices and pairs of different colors impose no separation condition.",
+      "clause": "strict-packing",
+      "conclusion": "The Lean strict inequality states that distance exceeds the common color, in the same direction as the manuscript and the packing definition.",
+      "definitions": "The common natural color is represented by the value at the first vertex. Casting it to an integer preserves its order relative to the integer distance.",
+      "dependencies": "The comparison uses the same color function and integer distance as the other clauses, and depends on no auxiliary packing result.",
+      "hypotheses": "The premises are precisely distinctness and equality of the two colors. No relation between the partition labels is assumed.",
+      "nonvacuity": "The domain has distinct vertices and the hypotheses are ordinary same-color tests. The source condition is imposed globally on the witness.",
+      "quantifiers": "For the chosen coloring, the strict comparison applies to every ordered pair of distinct integer vertices assigned the same color.",
+      "scope_and_credit": "This is the ordinary packing specialization on page three, where the separation threshold for each color is that color itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality between distance and radius is allowed. A vertex can cover itself in its own class, and the remaining classes must still supply witnesses.",
+      "clause": "broadcast-coverage",
+      "conclusion": "Each of the seven restricted broadcasts dominates the entire integer path, as opposed to covering only vertices in its own class.",
+      "definitions": "The class membership is equality with the label of the broadcaster. Its own positive color is the inclusive radius used to test coverage.",
+      "dependencies": "This condition uses the shared coloring and class witnesses and the bounded palette conditions ensure their broadcast radii are positive.",
+      "hypotheses": "The witness belongs to the required class and uses the original coloring on that vertex. There is no requirement that it differ from the target.",
+      "nonvacuity": "A missing class makes the coverage condition fail already at target vertex zero, since the required broadcaster would not exist.",
+      "quantifiers": "For every integer target vertex and each of the seven labels, a broadcaster may be chosen depending on both, in the preselected common partition.",
+      "scope_and_credit": "The inclusive bound and allowance for self-coverage are in Equation One on page two. The every-vertex and every-class reading is explicit on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The behavior in both directions along the integer path is subject to the same constraints and has no endpoint exceptions.",
+      "clause": "arbitrary-witnesses",
+      "conclusion": "A periodic pair may witness attainment, while the lower-bound obligation excludes all smaller palettes including every nonperiodic realization.",
+      "definitions": "Feasibility consists of the range bounds, global packing and global classwise coverage. Neither witness type encodes a period.",
+      "dependencies": "The target depends only on its own feasibility definition and Mathlib primitives. It does not invoke the six-class result.",
+      "hypotheses": "Periodicity, eventual periodicity and restrictions to residue classes are absent from the hypotheses on arbitrary feasible realizations.",
+      "nonvacuity": "Feasibility calls for actual total maps satisfying all conditions. A local pattern alone cannot stand in for these witnesses.",
+      "quantifiers": "The existential choices are functions on all integers, and the universal lower-bound claim ranges over any parameter for which any such pair exists.",
+      "scope_and_credit": "The authors exhibit periodic examples for smaller class counts. Their definition and their open seven-class case do not assume periodicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no positive bound were feasible, the manuscript would assign the value infinity. In that case the attainment conjunct would be false.",
+      "clause": "least-palette",
+      "conclusion": "Existence at six excludes the infinite alternative, and the lower inequality places six below every feasible bound, establishing the stated minimum.",
+      "definitions": "A finite value of the invariant is the least positive feasible bound. The two conjuncts are its membership and leastness conditions.",
+      "dependencies": "The translation uses the elementary definition of a least feasible bound and does not require adding an extended natural number type.",
+      "hypotheses": "The candidate value is finite. Positivity is already part of feasibility and excludes a zero palette on this graph.",
+      "nonvacuity": "The leastness clause cannot settle the target alone when no palette exists. It is bundled with a separate existential attainment requirement.",
+      "quantifiers": "The attainment conjunct fixes the proposed palette. The minimum conjunct quantifies over every natural palette admitting a witness.",
+      "scope_and_credit": "Definition One dot One supplies this minimum convention. The number six is the candidate answer from the implementation evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five and smaller positive palettes must be excluded. The extended value infinity is excluded by attaining the bound at six.",
+      "clause": "exact-six",
+      "conclusion": "The first conjunct requires a six-color realization. The second rules out all smaller palettes, giving the frozen equality rather than an upper bound alone.",
+      "definitions": "Both conjuncts use the same seven-class feasibility predicate built from the positive packing coloring and the one broadcast partition.",
+      "dependencies": "A proof needs an all-integer construction and a lower obstruction for arbitrary realizations. The implementation certificate describes both without a matching Lean declaration.",
+      "hypotheses": "The target is specific to the ordinary packing invariant on the two-way infinite path with seven classes and no extra regularity assumption.",
+      "nonvacuity": "The existential requirement prevents the universal implication from yielding the requested result vacuously. Attainment at six is a distinct obligation.",
+      "quantifiers": "The construction has a fixed upper limit of six, and the comparison holds for all feasible bounds including every smaller positive bound.",
+      "scope_and_credit": "The authors left the case open in the paragraph after Theorem Three dot Six. The candidate answer is credited to preparation of this import.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36aa4b7fcac8cb7d87ae750279882430821ace4015e16bad903e47f9f199bff6",
+  "repository": "lean4human/L4H-20261211-064444-DFA8-BresarFermeHuInfinitePathSevenPackingDomatic",
+  "reviewer_operation": "site-review-PAIqWJuCv8RkjM8Fx_2vNOLpv5F-IK0O2Ld6Tt1gkDQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source fixes the invariant in Definition One dot One and specifies the two-way infinite path in Theorem Three dot Six. The first paragraph after its proof explicitly leaves class counts starting at seven for future investigation. The review covers the full exact-value question at seven: all integer vertices, positive bounded colors, global strict packing, one seven-part partition and inclusive coverage in every class, and both attainment and universal leastness. The candidate value is not attributed to the paper. The paper’s general lower bound, the immediately preceding six-class problem and the general upper-bound question do not furnish the exact seven-class value.",
+  "source_digest": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4",
+  "target_id": "proposition"
+}

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of the two-way infinite path $P_\\infty$ are all integers, with distance $d(u,v)=|u-v|$.",
+      "id": "integer-path",
+      "lean_fragment": "∃ (f : ℤ → ℕ) (c : ℤ → Fin 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $t$, let $Q_7(t)$ mean that there exist a coloring $f:\\mathbb Z\\to\\{1,\\ldots,t\\}$ and a single partition $\\mathbb Z=A_1\\sqcup\\cdots\\sqcup A_7$ satisfying both conditions.",
+      "id": "positive-bounded-palette",
+      "lean_fragment": "(∀ x, 1 ≤ f x ∧ f x ≤ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a single partition $\\mathbb Z=A_1\\sqcup\\cdots\\sqcup A_7$ satisfying both conditions.",
+      "id": "single-partition",
+      "lean_fragment": "∃ (f : ℤ → ℕ) (c : ℤ → Fin 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For all distinct $u,v\\in\\mathbb Z$, if $f(u)=f(v)=j$, then $|u-v|>j$.",
+      "id": "strict-packing",
+      "lean_fragment": "(∀ u v, u ≠ v → f u = f v → (f u : ℤ) < |u - v|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $x\\in\\mathbb Z$ and every $i\\in\\{1,\\ldots,7\\}$ there is some $a\\in A_i$ with $|x-a|\\le f(a)$.",
+      "id": "broadcast-coverage",
+      "lean_fragment": "(∀ x (i : Fin 7), ∃ a, c a = i ∧ |x - a| ≤ (f a : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both the coloring and the partition may be arbitrary, including aperiodic choices.",
+      "id": "arbitrary-witnesses",
+      "lean_fragment": "∃ (f : ℤ → ℕ) (c : ℤ → Fin 7),\n      (∀ x, 1 ≤ f x ∧ f x ≤ t) ∧\n      (∀ u v, u ≠ v → f u = f v → (f u : ℤ) < |u - v|) ∧\n      (∀ x (i : Fin 7), ∃ a, c a = i ∧ |x - a| ≤ (f a : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The invariant $\\chi_{\\rho,7}(P_\\infty)$ is the least positive integer $t$ for which $Q_7(t)$ holds, with value $\\infty$ if no such integer exists.",
+      "id": "least-palette",
+      "lean_fragment": "feasible 6 ∧ ∀ t : ℕ, feasible t → 6 ≤ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value to be established in this target is $\\chi_{\\rho,7}(P_\\infty)=6$. Prove that a six-color palette is feasible and that every feasible palette has size at least six.",
+      "id": "exact-six",
+      "lean_fragment": "feasible 6 ∧ ∀ t : ℕ, feasible t → 6 ≤ t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7319feb224ce014c947b37cf482253f1bdb6e76e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact value six by asking for a feasible coloring and common seven-class partition at that bound and a lower bound for every feasible palette. The lower bound applies equally to periodic and nonperiodic realizations.",
+      "credit": "Boštjan Brešar, Jasmina Ferme and Wenjie Hu introduced the invariant, established the smaller cases or their bounds, gave a general lower bound and left this case open. The value six is supported by the finite-window and periodic construction evidence recorded during candidate preparation.",
+      "motivation": "The source determines or bounds the smaller class counts on the two-way infinite path and explicitly leaves the cases starting at seven for future study. The first of those cases asks for the least palette bound that supports seven broadcast-dominating classes.",
+      "statement": "Determine the exact value of the packing seven-domatic chromatic number $\\chi_{\\rho,7}(P_\\infty)$ of the two-way infinite path. The value to be established in this target is $\\chi_{\\rho,7}(P_\\infty)=6$. Prove that a six-color palette is feasible and that every feasible palette has size at least six.",
+      "title": "Packing seven-domatic chromatic number of the two-way infinite path"
+    },
+    "zh": {
+      "contribution": "冻结目标把精确值六拆成两项证明义务。上界需要同一个着色与七类划分的实际构造，下界须覆盖任意可行颜色上限，包括周期和非周期实现。",
+      "credit": "Boštjan Brešar、Jasmina Ferme 和 Wenjie Hu 引入该不变量，确定或估计较小类数，给出一般下界，并留下七类情形。六这个候选值的依据是本次候选准备中记录的有限窗口排除与周期构造。",
+      "motivation": "原论文确定或估计了较小类数在双向无限路上的取值，并明确将七类起的情形留待研究。这里确定其中首个情形，即容许七个广播支配类的最小颜色上限。",
+      "statement": "确定双向无限路 $P_\\infty$ 的七类广播支配填充色数 $\\chi_{\\rho,7}(P_\\infty)$ 的精确值。本题冻结的目标为 $\\chi_{\\rho,7}(P_\\infty)=6$，即证明六色上界可达，且任意可行的颜色上限都至少为六。",
+      "title": "双向无限路的七类广播支配填充色数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064444-DFA8-BresarFermeHuInfinitePathSevenPackingDomatic",
+  "review_scope": {
+    "boundary_cases": "At palette zero, vertex zero makes the color range impossible. Equality is excluded for packing and allowed for broadcast coverage. A broadcaster can cover itself.",
+    "correspondence": {
+      "conclusion": "The candidate answer six unfolds to feasibility at six together with the assertion that every feasible palette is at least six.",
+      "correspondence": "Integers model the path vertices and absolute difference is their metric. The fibers of a seven-label map provide the partition and coverage for every vertex forces each fiber to be inhabited.",
+      "definitions": "Use Definition One dot One in the ordinary packing specialization. A positive bounded color function must satisfy strict separation of distinct same-color vertices and inclusive broadcast domination in each partition class.",
+      "hypotheses": "The graph is the two-way infinite path and the number of classes is seven. A single partition and coloring are used for the entire path and may be arbitrary.",
+      "reviewer": "site-review-PAIqWJuCv8RkjM8Fx_2vNOLpv5F-IK0O2Ld6Tt1gkDQ",
+      "scope": "This is the exact seven-class case. The six-class reader question on page fourteen and the finite-path Problem Two on page twenty-one have distinct targets. Problem Three on page twenty-one includes the seven-class upper bound within its general question.",
+      "source_statement": "In the first paragraph after the proof of Theorem Three dot Six on page fourteen, the original authors leave the exact values on the two-way infinite path open from seven classes onward. This target fixes the first class count of that explicit family."
+    },
+    "dependencies": "The frozen target imports Mathlib and has no imported result from the source paper or Trureturing. The source correspondence is anchored in the path and invariant definitions and the explicit open family.",
+    "domains": "Vertices and broadcaster witnesses lie in all integers, colors and palette bounds are natural numbers, and the partition labels form a fixed seven-element type.",
+    "nonvacuity": "A seven-class realization at bound six is required in addition to the universal lower inequality. All labels receive witnesses over an inhabited vertex domain.",
+    "preparer": "site-publication-7319feb224ce014c947b37cf482253f1bdb6e76e",
+    "reviewer": "site-review-PAIqWJuCv8RkjM8Fx_2vNOLpv5F-IK0O2Ld6Tt1gkDQ",
+    "source_sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4",
+    "target_digest": "66aa081729664df2674ca1e4b312a3eb8da68fe34fe8eec2164f3b6d49d13074"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Jasmina Ferme",
+      "Wenjie Hu"
+    ],
+    "locator": "Section Three, subsection Two, printed and PDF page fourteen, the last sentence of the paragraph immediately following the proof of Theorem Three dot Six. The seven-class case is the first of the cases left for future investigation. 第三节第二小节，印刷页与 PDF 均为第十四页，定理三点六证明后第一段的末句。七类情形是作者留待后续研究的情形中的首例。",
+    "path": "README.md",
+    "prior_credit": "Brešar, Ferme and Hu introduce the invariant in Definition One dot One, determine or bound the smaller cases in Theorem Three dot Six, give a general lower bound in Proposition Three dot Seven and explicitly leave the cases starting at seven open. The exact value registered here is obtained by an independent finite-window obstruction and a periodic construction checked during preparation of this candidate. 作者在定义一点一引入该不变量，在定理三点六确定或估计较小类数的情形，在命题三点七给出一般下界，并明确留下七类起的情形。本次候选登记的精确值来自独立核验的有限窗口排除和周期构造。",
+    "revision": "7319feb224ce014c947b37cf482253f1bdb6e76e",
+    "sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4"
+  },
+  "source_digest": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4",
+  "sources": {
+    "README.md": {
+      "sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let feasible : ℕ → Prop := fun t =>\n    ∃ (f : ℤ → ℕ) (c : ℤ → Fin 7),\n      (∀ x, 1 ≤ f x ∧ f x ≤ t) ∧\n      (∀ u v, u ≠ v → f u = f v → (f u : ℤ) < |u - v|) ∧\n      (∀ x (i : Fin 7), ∃ a, c a = i ∧ |x - a| ≤ (f a : ℤ))\n  feasible 6 ∧ ∀ t : ℕ, feasible t → 6 ≤ t\n",
+    "state": "preparing",
+    "target_digest": "66aa081729664df2674ca1e4b312a3eb8da68fe34fe8eec2164f3b6d49d13074"
+  },
+  "target_id": "proposition"
+}
