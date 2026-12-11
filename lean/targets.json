@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064444-DFA8-BresarFermeHuInfinitePathSevenPackingDomatic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact value of the packing seven-domatic chromatic number $\\chi_{\\rho,7}(P_\\infty)$ of the two-way infinite path. The value to be established in this target is $\\chi_{\\rho,7}(P_\\infty)=6$. Prove that a six-color palette is feasible and that every feasible palette has size at least six.",
+          "title": "Packing seven-domatic chromatic number of the two-way infinite path",
+          "value": "Determining the optimum for seven classes resolves the first case left for future investigation after the six-class reader question. The exact minimum requires a matching construction and lower obstruction on the entire two-way infinite path, with the lower obstruction covering arbitrary colorings and partitions."
+        },
+        "zh": {
+          "statement": "确定双向无限路 $P_\\infty$ 的七类广播支配填充色数 $\\chi_{\\rho,7}(P_\\infty)$ 的精确值。本题冻结的目标为 $\\chi_{\\rho,7}(P_\\infty)=6$，即证明六色上界可达，且任意可行的颜色上限都至少为六。",
+          "title": "双向无限路的七类广播支配填充色数",
+          "value": "确定七类的精确最小颜色上限解决了六类读者问题之后留待后续研究的首个情形。需要在整个双向无限路上给出达到最小值的构造，并给出涵盖任意着色与划分的匹配下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jasmina Ferme",
+          "Wenjie Hu"
+        ],
+        "locator": "Section Three, subsection Two, printed and PDF page fourteen, the last sentence of the paragraph immediately following the proof of Theorem Three dot Six. The seven-class case is the first of the cases left for future investigation. 第三节第二小节，印刷页与 PDF 均为第十四页，定理三点六证明后第一段的末句。七类情形是作者留待后续研究的情形中的首例。",
+        "path": "README.md",
+        "prior_credit": "Brešar, Ferme and Hu introduce the invariant in Definition One dot One, determine or bound the smaller cases in Theorem Three dot Six, give a general lower bound in Proposition Three dot Seven and explicitly leave the cases starting at seven open. The exact value registered here is obtained by an independent finite-window obstruction and a periodic construction checked during preparation of this candidate. 作者在定义一点一引入该不变量，在定理三点六确定或估计较小类数的情形，在命题三点七给出一般下界，并明确留下七类起的情形。本次候选登记的精确值来自独立核验的有限窗口排除和周期构造。",
+        "revision": "7319feb224ce014c947b37cf482253f1bdb6e76e",
+        "sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4"
+      },
+      "state": "preparing",
+      "target_digest": "66aa081729664df2674ca1e4b312a3eb8da68fe34fe8eec2164f3b6d49d13074"
+    }
+  }
 }
