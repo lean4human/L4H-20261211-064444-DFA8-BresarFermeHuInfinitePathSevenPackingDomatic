@@ -24,6 +24,30 @@
           "value": "确定七类的精确最小颜色上限解决了六类读者问题之后留待后续研究的首个情形。需要在整个双向无限路上给出达到最小值的构造，并给出涵盖任意着色与划分的匹配下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At palette zero, vertex zero makes the color range impossible. Equality is excluded for packing and allowed for broadcast coverage. A broadcaster can cover itself.",
+        "correspondence": {
+          "conclusion": "The candidate answer six unfolds to feasibility at six together with the assertion that every feasible palette is at least six.",
+          "correspondence": "Integers model the path vertices and absolute difference is their metric. The fibers of a seven-label map provide the partition and coverage for every vertex forces each fiber to be inhabited.",
+          "definitions": "Use Definition One dot One in the ordinary packing specialization. A positive bounded color function must satisfy strict separation of distinct same-color vertices and inclusive broadcast domination in each partition class.",
+          "hypotheses": "The graph is the two-way infinite path and the number of classes is seven. A single partition and coloring are used for the entire path and may be arbitrary.",
+          "reviewer": "site-review-PAIqWJuCv8RkjM8Fx_2vNOLpv5F-IK0O2Ld6Tt1gkDQ",
+          "scope": "This is the exact seven-class case. The six-class reader question on page fourteen and the finite-path Problem Two on page twenty-one have distinct targets. Problem Three on page twenty-one includes the seven-class upper bound within its general question.",
+          "source_statement": "In the first paragraph after the proof of Theorem Three dot Six on page fourteen, the original authors leave the exact values on the two-way infinite path open from seven classes onward. This target fixes the first class count of that explicit family."
+        },
+        "dependencies": "The frozen target imports Mathlib and has no imported result from the source paper or Trureturing. The source correspondence is anchored in the path and invariant definitions and the explicit open family.",
+        "domains": "Vertices and broadcaster witnesses lie in all integers, colors and palette bounds are natural numbers, and the partition labels form a fixed seven-element type.",
+        "evidence": {
+          "audit_sha256": "e63fcde8c8e58e469c8c847c958d0e00d49c4ef4e96327bf83f71c3b10be10c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36aa4b7fcac8cb7d87ae750279882430821ace4015e16bad903e47f9f199bff6"
+        },
+        "nonvacuity": "A seven-class realization at bound six is required in addition to the universal lower inequality. All labels receive witnesses over an inhabited vertex domain.",
+        "preparer": "site-publication-7319feb224ce014c947b37cf482253f1bdb6e76e",
+        "reviewer": "site-review-PAIqWJuCv8RkjM8Fx_2vNOLpv5F-IK0O2Ld6Tt1gkDQ",
+        "source_sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4",
+        "target_digest": "66aa081729664df2674ca1e4b312a3eb8da68fe34fe8eec2164f3b6d49d13074"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "7319feb224ce014c947b37cf482253f1bdb6e76e",
         "sha256": "50d8057dffc995b647393d99035e590f79d8b385f58de60b3d9f9f8f19dd2bf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66aa081729664df2674ca1e4b312a3eb8da68fe34fe8eec2164f3b6d49d13074"
     }
   }
