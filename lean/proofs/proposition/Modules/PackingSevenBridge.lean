@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Order.Group.Abs
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Int.Basic
+import Mathlib.Tactic.Ring
 import PackingCertificate
 
 namespace PackingSeven
